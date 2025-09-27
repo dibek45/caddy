@@ -1,0 +1,77 @@
+
+# Aplicación de Rifas
+https://sorteos.sa.dibeksolutions.com {
+  reverse_proxy angular-rfs:80
+  encode gzip
+  tls david-6393@hotmail.com
+
+  @notStatic {
+    not path /favicon.ico
+    not path *.js *.css *.png *.jpg *.jpeg *.svg *.ico *.woff *.woff2 *.ttf
+  }
+
+  handle @notStatic {
+    rewrite * /index.html
+    reverse_proxy angular-rfs:80
+  }
+}
+
+
+# API Backend NestJS
+https://api.dibeksolutions.com {
+  reverse_proxy nest-docker-postgres:3000
+  encode gzip
+  tls david-6393@hotmail.com
+}
+# Aplicación de Rifas con dominio correcto
+https://sorteos.sa.admin.dibeksolutions.com {
+  reverse_proxy admin-rfs:80
+  encode gzip
+  tls david-6393@hotmail.com
+}
+
+
+
+# Aplicación Angular principal
+https://app.dibeksolutions.com {
+  reverse_proxy angular-frontend:80
+  encode gzip
+  tls david-6393@hotmail.com
+}
+
+# Aplicación Angular para Miembros
+https://myAppGym.dibeksolutions.com {
+  reverse_proxy angular-member:80
+  encode gzip
+  tls david-6393@hotmail.com
+}
+
+
+# BACKEND (API)
+https://api.sorteos.sa.dibeksolutions.com {
+  reverse_proxy backend-rifas:3000
+  encode gzip
+  tls david-6393@hotmail.com
+}
+
+https://agenda.dibeksolutions.com {
+  reverse_proxy agenda:80
+  encode gzip
+  tls david-6393@hotmail.com
+}
+
+https://rifas.dibeksolutions.com {
+  reverse_proxy rfs:80
+  encode gzip
+  tls david-6393@hotmail.com
+
+  @notStatic {
+    not path /favicon.ico
+    not path *.js *.css *.png *.jpg *.jpeg *.svg *.ico *.woff *.woff2 *.ttf
+  }
+
+  handle @notStatic {
+    rewrite * /index.html
+    reverse_proxy rfs:80
+  }
+}
